@@ -25,11 +25,27 @@ vim.keymap.set('n', '*', '*N')
 vim.lsp.config('pyright', {
   cmd = { "pyright-langserver", "--stdio" },
   filetypes = { "python" },
-  -- root_markersを空にするか、現在のディレクトリを常にルートにする
+  root_markers = { ".git"},
+  settings = {
+    python = {
+      analysis = {
+        extraPaths = {
+          "/mnt/c/Program Files/Webots/lib/controller/python"
+        },
+        useLibraryCodeForTypes = true
+      }
+    }
+  }
+})
+
+vim.lsp.config('rust-analyzer', {
+  cmd = { "rust-analyzer" },
+  filetypes = { "rust" },
   root_markers = { ".git"},
 })
 
 vim.lsp.enable('pyright')
+vim.lsp.enable('rust-analyzer')
 
 vim.diagnostic.config({
 	virtual_text = true,
